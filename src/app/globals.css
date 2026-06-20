@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 0%; /* Black */
+    --foreground: 51 100% 50%; /* Gold */
+
+    --card: 0 0% 7%; /* Darker Gray for Card Background */
+    --card-foreground: 51 100% 50%; /* Gold */
+
+    --popover: 0 0% 7%; /* Darker Gray for Popover Background */
+    --popover-foreground: 51 100% 50%; /* Gold */
+
+    --primary: 51 100% 50%; /* Gold */
+    --primary-foreground: 0 0% 0%; /* Black for text on primary */
+
+    --secondary: 0 0% 15%; /* Slightly Lighter Dark Gray */
+    --secondary-foreground: 51 100% 70%; /* Lighter Gold */
+
+    --muted: 0 0% 10%; /* Dark Gray */
+    --muted-foreground: 51 100% 40%; /* Dimmer Gold */
+
+    --accent: 50 100% 70%; /* Lighter Gold for Accent */
+    --accent-foreground: 0 0% 0%; /* Black for text on accent */
+
+    --destructive: 0 84.2% 60.2%; /* Default Destructive Red */
+    --destructive-foreground: 0 0% 98%; /* Default Light Text on Destructive */
+    
+    --border: 51 100% 30%; /* Darker Gold for Borders */
+    --input: 0 0% 10%; /* Dark Gray for Input Background */
+    --ring: 50 100% 70%; /* Lighter Gold for Focus Rings */
+    
+    --chart-1: 51 100% 50%;
+    --chart-2: 50 100% 70%;
+    --chart-3: 48 100% 45%;
+    --chart-4: 45 100% 40%;
+    --chart-5: 40 100% 35%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar specific theme adjustments for royal look */
+    --sidebar-background: 0 0% 5%; /* Very Dark Gray, almost black */
+    --sidebar-foreground: 51 100% 50%; /* Gold */
+    --sidebar-primary: 51 100% 50%; /* Gold */
+    --sidebar-primary-foreground: 0 0% 0%; /* Black */
+    --sidebar-accent: 50 100% 70%; /* Lighter Gold */
+    --sidebar-accent-foreground: 0 0% 0%; /* Black */
+    --sidebar-border: 51 100% 25%; /* Darker Gold for sidebar borders */
+    --sidebar-ring: 50 100% 70%; /* Lighter Gold for sidebar focus rings */
+  }
+
+  .dark {
+    /* Dark theme variables can be same as light for this design, or slightly tweaked if needed */
+    --background: 0 0% 0%;
+    --foreground: 51 100% 50%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 51 100% 50%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 51 100% 50%;
+
+    --primary: 51 100% 50%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 51 100% 70%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 51 100% 40%;
+
+    --accent: 50 100% 70%;
+    --accent-foreground: 0 0% 0%;
+    
+    --destructive: 0 70% 50%; /* Adjusted destructive for dark theme */
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 51 100% 30%;
+    --input: 0 0% 10%;
+    --ring: 50 100% 70%;
+
+    --chart-1: 51 100% 50%;
+    --chart-2: 50 100% 70%;
+    --chart-3: 48 100% 45%;
+    --chart-4: 45 100% 40%;
+    --chart-5: 40 100% 35%;
+    
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 51 100% 50%;
+    --sidebar-primary: 51 100% 50%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 50 100% 70%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 51 100% 25%;
+    --sidebar-ring: 50 100% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

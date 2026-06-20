@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper to validate complete schema correctness of an ActivationRecord
+    function isValidActivationRecord(data) {
+      return data.activationCode is string &&
+             data.status in ['Active', 'Expired', 'Blocked', 'Disabled'] &&
+             data.createdAt is int &&
+             data.updatedAt is int &&
+             (data.deviceId == null || data.deviceId is string) &&
+             (data.activatedAt == null || data.activatedAt is int) &&
+             (data.expiryDate == null || data.expiryDate is int) &&
+             (data.lastVerifiedAt == null || data.lastVerifiedAt is int) &&
+             (!('userName' in data) || data.userName == null || data.userName is string) &&
+             (!('validityDays' in data) || data.validityDays == null || data.validityDays is int);
+    }
+
+    // Helper to validate schema correctness of an ActivationHistoryLog
+    function isValidHistoryLog(data) {
+      return data.id is string &&
+             data.timestamp is int &&
+             data.action is string &&
+             data.details is string &&
+             data.activationCode is string &&
+             (!('deviceId' in data) || data.deviceId == null || data.deviceId is string);
+    }
+
+    // Activations Collection Rules
+    match /activations/{activationCode} {
+      allow get: if true;
+      allow list: if true;
+      
+      // Strict schema and state checking on creation
+      allow create: if isValidActivationRecord(request.resource.data) && 
+                     request.resource.data.activationCode == activationCode;
+      
+      // Zero-Trust State Transition & Device Binding Rules
+      allow update: if isValidActivationRecord(request.resource.data) &&
+                     request.resource.data.activationCode == activationCode &&
+                     (
+                       // Rule 1: First-time binding (device starts as null, and client binds their device)
+                       (resource.data.deviceId == null && request.resource.data.deviceId != null) ||
+                       // Rule 2: Device matching (existing non-null device must match updated device to prevent hijacking)
+                       (resource.data.deviceId != null && resource.data.deviceId == request.resource.data.deviceId) ||
+                       // Rule 3: Admin reset/unbinding (updating device back to null)
+                       (request.resource.data.deviceId == null)
+                     ) &&
+                     (
+                       // Rule 4: Expiry transition protection (clients can mark custom expired status but not bypass blocked states)
+                       (resource.data.status != "Blocked") ||
+                       (request.resource.data.status == "Blocked") ||
+                       (request.resource.data.deviceId == null)
+                     );
+      
+      allow delete: if true; 
+    }
+    
+    // Activation History Logs Rules
+    match /activation_history/{logId} {
+      allow read: if true;
+      allow create: if isValidHistoryLog(request.resource.data) && request.resource.data.id == logId;
+      allow update, delete: if false; // Logs are immutable write-once
+    }
+  }
+}

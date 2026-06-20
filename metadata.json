@@ -1,0 +1,7 @@
+{
+  "name": "Remix: KK ONLINE",
+  "description": "SK ONLINE ",
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "ActivationRecord": {
+      "title": "ActivationRecord",
+      "description": "Information about device activation and code validity",
+      "type": "object",
+      "properties": {
+        "activationCode": {
+          "type": "string",
+          "description": "The custom activation code"
+        },
+        "activatedAt": {
+          "type": "integer",
+          "description": "Timestamp when code was first activated"
+        },
+        "expiryDate": {
+          "type": "integer",
+          "description": "Timestamp when activation expires (30 days from activation)"
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "Unique device fingerprint binding"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Expired", "Blocked", "Disabled"],
+          "description": "Current status of the activation"
+        },
+        "createdAt": {
+          "type": "integer",
+          "description": "Timestamp when the code was generated"
+        },
+        "updatedAt": {
+          "type": "integer",
+          "description": "Timestamp when the record was last modified"
+        },
+        "lastVerifiedAt": {
+          "type": "integer",
+          "description": "Timestamp when state was last verified by client"
+        },
+        "userName": {
+          "type": "string",
+          "description": "Optional assignee name for personalized messages"
+        },
+        "validityDays": {
+          "type": "integer",
+          "description": "Configurable validity duration in days"
+        }
+      },
+      "required": ["activationCode", "status", "createdAt", "updatedAt"]
+    },
+    "ActivationHistoryLog": {
+      "title": "ActivationHistoryLog",
+      "description": "Historic audit logs of activation code events",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique log identifier"
+        },
+        "timestamp": {
+          "type": "integer",
+          "description": "Timestamp of the logged action"
+        },
+        "action": {
+          "type": "string",
+          "description": "Action name (e.g. Generate Code, Reset Device, Status Toggle)"
+        },
+        "activationCode": {
+          "type": "string",
+          "description": "Target activation code"
+        },
+        "details": {
+          "type": "string",
+          "description": "Context and descriptive summary of the log event"
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "Corresponding device ID involved, if any"
+        }
+      },
+      "required": ["id", "timestamp", "action", "activationCode", "details"]
+    }
+  },
+  "firestore": {
+    "/activations/{activationCode}": {
+      "schema": "ActivationRecord",
+      "description": "Stores access codes and state definitions for monthly client activation"
+    },
+    "/activation_history/{logId}": {
+      "schema": "ActivationHistoryLog",
+      "description": "Audits admin adjustments, resets, and code activations"
+    }
+  }
+}
